@@ -1,0 +1,88 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=33.87cm, paperheight=19.05cm, margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{avant}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm,
+  font=\normalfont,
+  o/.style={decorate, decoration={random steps, segment length=5pt, amplitude=0.7pt}},
+  ar/.style={-{Latex[length=4mm, width=3mm]}, line width=1.4pt, decorate,
+             decoration={random steps, segment length=5pt, amplitude=0.6pt}},
+]
+
+% ---------------------------------------------------------------- title
+\node[anchor=west, font=\fontsize{34}{38}\selectfont] at (1.4,17.7) {How Sophon works};
+\node[anchor=west, font=\fontsize{17}{20}\selectfont, text=black!65] at (1.5,16.45)
+  {from a solar eruption to a satellite risk answer};
+
+% ---------------------------------------------------------------- card 1
+\draw[o, line width=1.2pt, fill=yellow!6] (1.2,7.4) rectangle (10.6,14.9);
+\draw[o, line width=1.0pt, fill=white] (2.1,13.05) circle (0.5);
+\node[font=\fontsize{22}{24}\selectfont] at (2.1,13.0) {1};
+\node[anchor=west, font=\fontsize{22}{26}\selectfont] at (2.9,13.0) {The Sun erupts};
+\node[anchor=north west, text width=7.9cm, font=\fontsize{14.5}{18}\selectfont] at (2.15,11.9)
+  {Surya, our AI model, reads NASA's Sun pictures and spots trouble: flares, active regions, solar wind.};
+% sun doodle
+\draw[o, line width=1.2pt] (8.9,9.15) circle (0.55);
+\foreach \a in {0,45,...,315} {
+  \draw[o, line width=1.0pt] (8.9,9.15) ++(\a:0.8) -- ++(\a:0.42);
+}
+
+% ---------------------------------------------------------------- card 2
+\draw[o, line width=1.2pt, fill=blue!5] (12.2,7.4) rectangle (21.6,14.9);
+\draw[o, line width=1.0pt, fill=white] (13.1,13.05) circle (0.5);
+\node[font=\fontsize{22}{24}\selectfont] at (13.1,13.0) {2};
+\node[anchor=west, font=\fontsize{22}{26}\selectfont] at (13.9,13.0) {It flies to Earth};
+\node[anchor=north west, text width=7.9cm, font=\fontsize{14.5}{18}\selectfont] at (13.15,11.9)
+  {Physics models estimate the trip: when the cloud arrives, how fast, and how strong it will be.};
+% cloud + arrow + earth doodle
+\draw[o, line width=1.0pt, fill=white] (19.4,9.35) circle (0.32);
+\draw[o, line width=1.0pt, fill=white] (19.85,9.45) circle (0.38);
+\draw[o, line width=1.0pt, fill=white] (20.3,9.35) circle (0.3);
+\draw[o, line width=1.2pt] (17.3,9.35) circle (0.5);
+\draw[o, line width=0.7pt] (16.95,9.55) .. controls (17.3,9.75) .. (17.65,9.5);
+\draw[o, line width=0.7pt] (16.95,9.15) .. controls (17.3,8.95) .. (17.65,9.2);
+\draw[ar] (18.9,9.35) -- (17.9,9.35);
+
+% ---------------------------------------------------------------- card 3
+\draw[o, line width=1.2pt, fill=green!5] (23.2,7.4) rectangle (32.6,14.9);
+\draw[o, line width=1.0pt, fill=white] (24.1,13.05) circle (0.5);
+\node[font=\fontsize{22}{24}\selectfont] at (24.1,13.0) {3};
+\node[anchor=west, font=\fontsize{22}{26}\selectfont] at (24.9,13.0) {Your satellite feels it};
+\node[anchor=north west, text width=7.9cm, font=\fontsize{14.5}{18}\selectfont] at (24.15,11.9)
+  {Stormy air gets thicker. More drag, a faster orbit drop, more radiation.};
+% satellite doodle
+\draw[o, line width=1.2pt] (29.0,9.1) rectangle ++(0.7,0.5);
+\draw[o, line width=1.0pt, fill=white] (28.35,9.18) rectangle ++(0.5,0.34);
+\draw[o, line width=1.0pt, fill=white] (29.85,9.18) rectangle ++(0.5,0.34);
+\draw[o, line width=1.0pt] (29.35,9.6) -- (29.35,9.95);
+\draw[o, line width=1.0pt] (29.0,9.9) -- (29.7,9.9);
+
+% ---------------------------------------------------------------- arrows between cards
+\draw[ar] (10.75,11.15) -- (12.05,11.15);
+\draw[ar] (21.75,11.15) -- (23.05,11.15);
+
+% ---------------------------------------------------------------- bottom banner
+\draw[o, line width=1.2pt, fill=black!4] (1.2,1.3) rectangle (32.6,5.9);
+\node[anchor=west, font=\fontsize{23}{27}\selectfont] at (2.0,4.55) {Sophon ties it together};
+\node[anchor=west, font=\fontsize{15.5}{19}\selectfont] at (2.0,2.85)
+  {one clear answer for your asset:};
+
+\node[o, draw, line width=0.9pt, fill=white, rounded corners=0.25cm, font=\fontsize{13}{16}\selectfont]
+  at (19.0,2.85) {risk level};
+\node[o, draw, line width=0.9pt, fill=white, rounded corners=0.25cm, font=\fontsize{13}{16}\selectfont]
+  at (24.0,2.85) {confidence range};
+\node[o, draw, line width=0.9pt, fill=white, rounded corners=0.25cm, font=\fontsize{13}{16}\selectfont]
+  at (29.2,2.85) {sources for every number};
+
+\node[anchor=west, font=\fontsize{11}{13}\selectfont, text=black!55] at (1.4,0.55)
+  {decision-support prototype --- not an operational forecast};
+
+\end{tikzpicture}
+\end{document}
