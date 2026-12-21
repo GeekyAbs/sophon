@@ -1,0 +1,107 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=33.87cm, paperheight=19.05cm, margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{avant}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm,
+  font=\normalfont,
+  o/.style={decorate, decoration={random steps, segment length=5pt, amplitude=0.7pt}},
+  ar/.style={-{Latex[length=3.4mm, width=2.6mm]}, line width=1.3pt, decorate,
+             decoration={random steps, segment length=5pt, amplitude=0.6pt}},
+]
+
+% ---------------------------------------------------------------- title
+\node[anchor=west, font=\fontsize{32}{36}\selectfont] at (1.0,17.6) {The Sophon pipeline};
+\node[anchor=west, font=\fontsize{16}{19}\selectfont, text=black!65] at (1.1,16.4)
+  {what happens at each step, and what we use to do it};
+
+% ---------------------------------------------------------------- card 1: data
+\draw[o, line width=1.1pt, fill=black!4] (1.0,6.0) rectangle (8.0,13.4);
+\draw[o, line width=1.0pt, fill=white] (1.8,12.55) circle (0.45);
+\node[font=\fontsize{18}{20}\selectfont] at (1.8,12.5) {1};
+\node[anchor=west, font=\fontsize{18}{20}\selectfont] at (2.45,12.5) {Data in};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{11.5}{14}\selectfont, text=black!65] at (1.4,11.8)
+  {netCDF $\cdot$ JSON $\cdot$ ASCII $\cdot$ TLE};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{13}{16}\selectfont] at (1.4,10.3)
+  {Sun pictures, the CME catalog, solar wind, and orbits.};
+\draw[o, line width=1.0pt, fill=white] (4.0,6.75) rectangle ++(2.0,0.4);
+\draw[o, line width=1.0pt, fill=white] (3.85,7.25) rectangle ++(2.0,0.4);
+\draw[o, line width=1.0pt, fill=white] (3.7,7.75) rectangle ++(2.0,0.4);
+
+% ---------------------------------------------------------------- card 2: sun
+\draw[o, line width=1.1pt, fill=yellow!6] (9.15,6.0) rectangle (16.15,13.4);
+\draw[o, line width=1.0pt, fill=white] (9.95,12.55) circle (0.45);
+\node[font=\fontsize{18}{20}\selectfont] at (9.95,12.5) {2};
+\node[anchor=west, font=\fontsize{18}{20}\selectfont] at (10.6,12.5) {The Sun erupts};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{11.5}{14}\selectfont, text=black!65] at (9.55,11.8)
+  {Surya 1.0 (AI)};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{13}{16}\selectfont] at (9.55,10.3)
+  {Reads the pictures $\rightarrow$ flare chance, active regions, solar wind.};
+\draw[o, line width=1.1pt] (12.6,7.5) circle (0.5);
+\foreach \a in {0,45,...,315} {
+  \draw[o, line width=0.9pt] (12.6,7.5) ++(\a:0.72) -- ++(\a:0.38);
+}
+
+% ---------------------------------------------------------------- card 3: travel
+\draw[o, line width=1.1pt, fill=blue!5] (17.3,6.0) rectangle (24.3,13.4);
+\draw[o, line width=1.0pt, fill=white] (18.1,12.55) circle (0.45);
+\node[font=\fontsize{18}{20}\selectfont] at (18.1,12.5) {3};
+\node[anchor=west, font=\fontsize{18}{20}\selectfont] at (18.75,12.5) {It flies to Earth};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{11.5}{14}\selectfont, text=black!65] at (17.7,11.8)
+  {WSA-ENLIL $\cdot$ DBEM};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{13}{16}\selectfont] at (17.7,10.3)
+  {CME speed and direction $\rightarrow$ arrival window, strength, Kp.};
+\draw[o, line width=1.0pt, fill=white] (20.9,7.55) circle (0.26);
+\draw[o, line width=1.0pt, fill=white] (21.25,7.63) circle (0.31);
+\draw[o, line width=1.0pt, fill=white] (21.6,7.55) circle (0.24);
+\draw[o, line width=1.1pt] (19.3,7.55) circle (0.42);
+\draw[o, line width=0.6pt] (19.0,7.72) .. controls (19.3,7.9) .. (19.6,7.68);
+\draw[ar] (20.4,7.55) -- (19.85,7.55);
+
+% ---------------------------------------------------------------- card 4: asset
+\draw[o, line width=1.1pt, fill=green!5] (25.45,6.0) rectangle (32.45,13.4);
+\draw[o, line width=1.0pt, fill=white] (26.25,12.55) circle (0.45);
+\node[font=\fontsize{18}{20}\selectfont] at (26.25,12.5) {4};
+\node[anchor=west, font=\fontsize{18}{20}\selectfont] at (26.9,12.5) {Your satellite};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{11.5}{14}\selectfont, text=black!65] at (25.85,11.8)
+  {pymsis $\cdot$ SGP4 $\cdot$ IRBEM\\ PyIRI $\cdot$ geopulse};
+\node[anchor=north west, text width=6.3cm, font=\fontsize{13}{16}\selectfont] at (25.85,10.3)
+  {Thicker air, more drag, orbit decay, radiation, grid currents.};
+\draw[o, line width=1.1pt] (28.3,7.2) rectangle ++(0.62,0.45);
+\draw[o, line width=1.0pt, fill=white] (27.72,7.27) rectangle ++(0.44,0.3);
+\draw[o, line width=1.0pt, fill=white] (29.06,7.27) rectangle ++(0.44,0.3);
+\draw[o, line width=1.0pt] (28.61,7.65) -- (28.61,7.95);
+\draw[o, line width=1.0pt] (28.3,7.9) -- (28.92,7.9);
+
+% ---------------------------------------------------------------- arrows between cards
+\draw[ar] (8.05,9.7) -- (9.1,9.7);
+\draw[ar] (16.2,9.7) -- (17.25,9.7);
+\draw[ar] (24.35,9.7) -- (25.4,9.7);
+
+% ---------------------------------------------------------------- bottom banner
+\draw[o, line width=1.1pt, fill=black!4] (1.0,1.0) rectangle (32.45,5.2);
+\node[anchor=west, font=\fontsize{22}{26}\selectfont] at (1.8,4.3) {Sophon ties it together};
+\node[anchor=west, font=\fontsize{11.5}{14}\selectfont, text=black!65] at (1.85,3.55)
+  {FastAPI $\cdot$ orchestrator $\cdot$ model registry};
+\node[anchor=west, font=\fontsize{14.5}{17}\selectfont] at (1.85,2.3)
+  {one answer for your asset:};
+
+\node[o, draw, line width=0.9pt, fill=white, rounded corners=0.25cm, font=\fontsize{13}{16}\selectfont]
+  at (18.8,2.3) {risk level};
+\node[o, draw, line width=0.9pt, fill=white, rounded corners=0.25cm, font=\fontsize{13}{16}\selectfont]
+  at (23.7,2.3) {confidence};
+\node[o, draw, line width=0.9pt, fill=white, rounded corners=0.25cm, font=\fontsize{13}{16}\selectfont]
+  at (28.7,2.3) {sources};
+
+\node[anchor=west, font=\fontsize{11}{13}\selectfont, text=black!55] at (1.2,0.3)
+  {decision-support prototype --- not an operational forecast};
+
+\end{tikzpicture}
+\end{document}
