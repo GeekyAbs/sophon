@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage[a3paper, landscape, margin=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{amssymb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm,
+  font=\sffamily\scriptsize,
+  box/.style={draw, line width=0.5pt, rounded corners=1pt, align=center, inner sep=2.5pt, fill=white},
+  ours/.style={box, fill=blue!5},
+  model/.style={box, fill=orange!10},
+  feed/.style={box, fill=black!6, dashed, draw=black!55},
+  data/.style={box, fill=teal!7},
+  prod/.style={box, fill=green!9},
+  chip/.style={box, align=left},
+  ar/.style={-{Latex[length=1.5mm]}, line width=0.6pt},
+  ctl/.style={-{Latex[length=1.3mm]}, line width=0.45pt, dashed},
+  ev/.style={-{Latex[length=1.2mm]}, line width=0.45pt, dotted},
+]
+
+% ------------------------------------------------------------------ title
+\node[anchor=west, font=\sffamily\Large\bfseries] at (0.4,27.4)
+  {Project Sophon --- System Architecture};
+\node[anchor=west, font=\sffamily\scriptsize, text=black!60] at (0.4,26.8)
+  {one Earth-directed CME followed end to end: Sun $\rightarrow$ propagation $\rightarrow$ asset risk $\rightarrow$ evidence-backed report};
+
+% ------------------------------------------------------------------ top row (control / product)
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (0.4,21.8) rectangle (7.4,26.2);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (0.55,26.05) {Client / API (FastAPI)};
+\node[anchor=north west, align=left, font=\sffamily\tiny] at (0.55,25.35)
+  {\texttt{POST /api/v1/risk/assess}\\[1pt]
+   \{asset\_type, orbit,\\ horizon\}\\[2pt]
+   $\leftarrow$ 6-block JSON response};
+
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (8.6,21.8) rectangle (32.4,26.2);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (8.75,26.05) {Orchestrator + model registry --- \texttt{sophon.orchestrator}};
+\node[ours, text width=4.9cm, font=\sffamily\tiny, anchor=north west] at (8.75,25.25) {\textbf{route}\\[1pt] asset type $\rightarrow$ models};
+\node[ours, text width=4.9cm, font=\sffamily\tiny, anchor=north west] at (14.5,25.25) {\textbf{fill gaps}\\[1pt] TLE, F10.7, CME record};
+\node[ours, text width=4.9cm, font=\sffamily\tiny, anchor=north west] at (20.25,25.25) {\textbf{correlate}\\[1pt] one UTC timeline, units kept};
+\node[ours, text width=4.9cm, font=\sffamily\tiny, anchor=north west] at (26.0,25.25) {\textbf{explain}\\[1pt] LLM writes from evidence only};
+\node[anchor=north west, align=left, font=\sffamily\tiny, text=black!70] at (8.75,23.4)
+  {\texttt{registry.json}: model $\cdot$ version $\cdot$ source $\cdot$ input/output units $\cdot$ uncertainty \quad (no model here predicts)};
+
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (33.6,21.8) rectangle (40.4,26.2);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (33.75,26.05) {Report agent};
+\node[anchor=north west, align=left, font=\sffamily\tiny] at (33.75,25.35)
+  {prose only from the\\ evidence block\\[3pt]
+   1 page: timeline $\cdot$ risk\\ $\cdot$ action $\cdot$ sources\\[3pt]
+   caveat: decision support,\\ not an operational forecast};
+
+% ------------------------------------------------------------------ middle row (stages)
+% --- Stage 1: Solar
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (0.4,9.6) rectangle (11.2,19.4);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (0.55,19.25) {Stage 1 $\cdot$ Solar --- \texttt{sophon.solar}};
+\node[model, text width=10.2cm, font=\sffamily\tiny, anchor=north west] at (0.55,18.35)
+  {\textbf{Surya 1.0} $\cdot$ 366M $\cdot$ HelioSpectFormer (NASA/IBM)};
+\node[data, text width=10.2cm, font=\sffamily\tiny, anchor=north west] at (0.55,16.9)
+  {\textbf{in:} $[13,\,2,\,4096,\,4096]$ netCDF $\cdot$ signum-log scaled};
+\node[prod, text width=10.2cm, font=\sffamily\tiny, anchor=north west] at (0.55,15.5)
+  {\textbf{out:} \texttt{prediction.nc} $[13,\,4096,\,4096]$};
+\node[prod, text width=10.2cm, font=\sffamily\tiny, anchor=north west] at (0.55,14.1)
+  {\textbf{heads:} flare $P$(24\,h) $\cdot$ AR mask $\cdot$ $v_{L1}$ (4\,d) $\cdot$ EUV spectra};
+\node[data, text width=10.2cm, font=\sffamily\tiny, anchor=north west] at (0.55,12.5)
+  {\textbf{evidence:} active region present $\cdot$ flare window $\cdot$ EUV trend};
+
+% --- Stage 2: Propagation
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (12.4,9.6) rectangle (22.8,19.4);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (12.55,19.25) {Stage 2 $\cdot$ Propagation --- \texttt{sophon.propagation}};
+\node[data, text width=9.7cm, font=\sffamily\tiny, anchor=north west] at (12.55,18.35)
+  {\textbf{DONKI CME record} (JSON): speed $\cdot$ width $\cdot$ direction $\cdot$ linked flare};
+\node[model, text width=9.7cm, font=\sffamily\tiny, anchor=north west] at (12.55,16.95)
+  {\textbf{WSA-ENLIL} estimate from \texttt{enlilList} (or archived netCDF)};
+\node[model, text width=9.7cm, font=\sffamily\tiny, anchor=north west] at (12.55,15.55)
+  {\textbf{DBEM} ensemble (CSV $\rightarrow$ \texttt{results.txt}): $P$(arrival) $\cdot$ window $\cdot$ $v$};
+\node[ours, text width=9.7cm, font=\sffamily\tiny, anchor=north west] at (12.55,13.9)
+  {\textbf{combiner:} arrival $=[t_{\min},\,t_{\max}]$ $\cdot$ confidence $=f$(spread)};
+\node[data, text width=9.7cm, font=\sffamily\tiny, anchor=north west] at (12.55,12.5)
+  {\textbf{cross-check:} Surya $v_{L1}$ head (independent L1 estimate)};
+\node[prod, text width=9.7cm, font=\sffamily\tiny, anchor=north west] at (12.55,11.1)
+  {\textbf{out:} arrival window $\cdot$ Kp $\cdot$ $v$ $\cdot$ $n$};
+
+% --- Stage 3: Risk engine
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (24.0,9.6) rectangle (34.4,19.4);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (24.15,19.25) {Stage 3 $\cdot$ Asset risk --- \texttt{sophon.risk}};
+\node[model, text width=4.35cm, font=\sffamily\tiny, anchor=north west] at (24.3,18.4)
+  {\textbf{pymsis / NRLMSISE-00}\\[1pt] Kp $\cdot$ Ap $\cdot$ F10.7 $\rightarrow$ $\rho$ (kg/m$^3$)};
+\node[model, text width=4.35cm, font=\sffamily\tiny, anchor=north west] at (29.35,18.4)
+  {\textbf{python-sgp4 + drag}\\[1pt] TLE $\rightarrow$ $\Delta a$/day $\cdot$ lifetime};
+\node[model, text width=4.35cm, font=\sffamily\tiny, anchor=north west] at (24.3,15.8)
+  {\textbf{IRBEM + GOES p+}\\[1pt] $L^*$ $\cdot$ flux $\rightarrow$ rel. dose};
+\node[model, text width=4.35cm, font=\sffamily\tiny, anchor=north west] at (29.35,15.8)
+  {\textbf{geopulse / GIC\_BAM}\\[1pt] d$B$/d$t$ $\rightarrow$ $E$ (V/km) $\cdot$ GIC (A)};
+\node[model, text width=4.35cm, font=\sffamily\tiny, anchor=north west] at (24.3,13.2)
+  {\textbf{PyIRI}\\[1pt] $\rightarrow$ TEC proxy $\cdot$ HF absorption};
+\node[ours, text width=4.35cm, font=\sffamily\tiny, anchor=north west] at (29.35,13.2)
+  {\textbf{risk scorer}\\[1pt] low/med/high + inputs};
+\node[prod, text width=9.4cm, font=\sffamily\tiny, anchor=north west] at (24.3,11.1)
+  {\textbf{out:} density ratio $\cdot$ $\Delta a$/day $\cdot$ lifetime $\cdot$ rel. dose $\cdot$ GIC $\cdot$ exposure score};
+
+% ------------------------------------------------------------------ bottom row (data)
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (0.4,3.2) rectangle (34.4,8.2);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (0.55,8.05) {\texttt{sophon.data} --- Layer 1 ingest (adapters $\cdot$ cache $\cdot$ units $\cdot$ provenance)};
+\node[ours, text width=5.0cm, font=\sffamily\tiny, anchor=north west] at (0.55,7.15) {\texttt{sdo.py} core-sdo netCDF};
+\node[ours, text width=5.0cm, font=\sffamily\tiny, anchor=north west] at (6.1,7.15) {\texttt{swpc.py} solar wind, X-ray};
+\node[ours, text width=5.0cm, font=\sffamily\tiny, anchor=north west] at (11.65,7.15) {\texttt{omni.py} fixed-width OMNI2};
+\node[ours, text width=5.0cm, font=\sffamily\tiny, anchor=north west] at (17.2,7.15) {\texttt{goes.py} X-ray, particles};
+\node[ours, text width=5.0cm, font=\sffamily\tiny, anchor=north west] at (22.75,7.15) {\texttt{donki.py} CME, flare, storm};
+\node[ours, text width=5.0cm, font=\sffamily\tiny, anchor=north west] at (28.3,7.15) {\texttt{tle.py} orbit elements};
+\node[data, text width=33.2cm, font=\sffamily\tiny, anchor=north west] at (0.55,5.6)
+  {local cache + offline event replay $\cdot$ SI units at the boundary $\cdot$ provenance (source URL, fetch time) attached to every value};
+
+% external feeds
+\node[feed, text width=4.8cm, font=\sffamily\tiny, anchor=north] (f0) at (3.25,2.0) {\textbf{SDO / JSOC}\\ FITS $4096^2$};
+\node[feed, text width=4.8cm, font=\sffamily\tiny, anchor=north] (f1) at (8.95,2.0) {\textbf{SWPC}\\ solar wind JSON};
+\node[feed, text width=4.8cm, font=\sffamily\tiny, anchor=north] (f2) at (14.65,2.0) {\textbf{OMNI / GSFC}\\ hourly ASCII};
+\node[feed, text width=4.8cm, font=\sffamily\tiny, anchor=north] (f3) at (20.35,2.0) {\textbf{GOES / NCEI}\\ X-ray, p+ JSON};
+\node[feed, text width=4.8cm, font=\sffamily\tiny, anchor=north] (f4) at (26.05,2.0) {\textbf{DONKI / CCMC}\\ CME, ENLIL JSON};
+\node[feed, text width=4.8cm, font=\sffamily\tiny, anchor=north] (f5) at (31.75,2.0) {\textbf{Celestrak}\\ TLE text};
+\foreach \i in {0,...,5} { \draw[ar] (f\i.north) -- (f\i.north |- 0,3.2); }
+
+% ------------------------------------------------------------------ evidence store (right column)
+\draw[rounded corners=2pt, draw=black!55, line width=0.4pt, fill=white] (35.6,5.0) rectangle (40.4,19.4);
+\node[anchor=north west, font=\sffamily\footnotesize\bfseries] at (35.75,19.25) {Evidence store};
+\node[anchor=north west, align=left, font=\sffamily\tiny] at (35.75,18.45)
+  {append-only, one record\\ per number};
+\node[data, text width=4.0cm, font=\sffamily\tiny, align=left, anchor=north west] at (35.75,17.3)
+  {\{\\
+   \hspace*{1.2mm}"value": 3.1e-12,\\
+   \hspace*{1.2mm}"unit": "kg/m\textsuperscript{3}",\\
+   \hspace*{1.2mm}"source": "pymsis",\\
+   \hspace*{1.2mm}"timestamp": "2024-05-10T12:00Z",\\
+   \hspace*{1.2mm}"model\_version": "0.9",\\
+   \hspace*{1.2mm}"uncertainty": "factor 2"\\
+   \}};
+\node[anchor=north west, align=left, font=\sffamily\tiny] at (35.75,13.0)
+  {read by: report agent,\\ API evidence block\\[5pt]
+   the LLM never\\ recomputes a number};
+
+% legend
+\node[anchor=north west, font=\sffamily\tiny\bfseries] at (35.75,4.2) {legend};
+\node[ours, minimum width=0.5cm, minimum height=0.28cm, inner sep=0] at (36.5,3.4) {};
+\node[anchor=west, font=\sffamily\tiny] at (36.85,3.4) {our module};
+\node[model, minimum width=0.5cm, minimum height=0.28cm, inner sep=0] at (36.5,2.9) {};
+\node[anchor=west, font=\sffamily\tiny] at (36.85,2.9) {third-party model};
+\node[feed, minimum width=0.5cm, minimum height=0.28cm, inner sep=0] at (36.5,2.4) {};
+\node[anchor=west, font=\sffamily\tiny] at (36.85,2.4) {external feed};
+\node[prod, minimum width=0.5cm, minimum height=0.28cm, inner sep=0] at (36.5,1.9) {};
+\node[anchor=west, font=\sffamily\tiny] at (36.85,1.9) {output};
+\draw[ev] (36.2,1.4) -- (36.8,1.4);
+\node[anchor=west, font=\sffamily\tiny] at (36.85,1.4) {evidence flow};
+\draw[ctl] (36.2,0.9) -- (36.8,0.9);
+\node[anchor=west, font=\sffamily\tiny] at (36.85,0.9) {control / correlation};
+
+% ------------------------------------------------------------------ connections
+% data -> stages
+\draw[ar] (5.8,8.2) -- (5.8,9.6);
+\node[anchor=west, font=\sffamily\tiny, text=black!70] at (6.0,8.9) {SDO frames (netCDF)};
+\draw[ar] (17.6,8.2) -- (17.6,9.6);
+\node[anchor=west, font=\sffamily\tiny, text=black!70] at (17.8,8.9) {CME record $\cdot$ OMNI};
+\draw[ar] (29.2,8.2) -- (29.2,9.6);
+\node[anchor=west, font=\sffamily\tiny, text=black!70] at (29.4,8.9) {TLE $\cdot$ Kp/Ap $\cdot$ p+};
+
+% solar -> propagation (correlation, not a model input)
+\draw[ctl] (11.2,15.4) -- (12.4,15.4);
+\node[font=\sffamily\tiny, text=black!70, above] at (11.8,15.5) {correlate};
+
+% propagation -> risk
+\draw[ar] (22.8,14.6) -- (24.0,14.6);
+\node[font=\sffamily\tiny, text=black!70, above] at (23.4,14.7) {arrival $\cdot$ Kp};
+
+% orchestrator -> compute (control)
+\draw[ctl] (9.0,21.8) -- (9.0,19.4);
+\node[anchor=east, font=\sffamily\tiny, text=black!70] at (8.85,20.6) {routes calls};
+
+% client -> orchestrator
+\draw[ar] (7.4,24.0) -- (8.6,24.0);
+
+% orchestrator -> report
+\draw[ar] (32.4,24.0) -- (33.6,24.0);
+\node[font=\sffamily\tiny, text=black!70, above] at (33.0,24.1) {prompt};
+
+% evidence -> report
+\draw[ar] (38.0,19.4) -- (38.0,21.8);
+\node[anchor=west, font=\sffamily\tiny, text=black!70] at (38.15,20.6) {grounded};
+
+% stage outputs -> evidence bus
+\draw[ev] (10.0,19.4) -- (10.0,20.3);
+\draw[ev] (21.6,19.4) -- (21.6,20.3);
+\draw[ev] (33.2,19.4) -- (33.2,20.3);
+\draw[ev] (10.0,20.3) -- (35.0,20.3) -- (35.0,18.0) -- (35.6,18.0);
+\node[font=\sffamily\tiny, text=black!70, fill=white, inner sep=1pt] at (22.0,20.3) {every stage output $\rightarrow$ evidence record};
+
+\end{tikzpicture}
+\end{document}
