@@ -1,0 +1,201 @@
+@import 'tailwindcss';
+
+/*
+ * Sophon design tokens.
+ * Everything visual in the app comes from these - components use the
+ * generated Tailwind utilities (bg-bg-1, text-sun-300, rounded-panel, ...)
+ * instead of raw hex values.
+ */
+@theme {
+  /* Surfaces: warm near-black with a maroon lean */
+  --color-bg-0: #070403;
+  --color-bg-1: #0e0807;
+  --color-bg-2: #170d0a;
+  --color-smoke-1: #3a1410;
+  --color-smoke-2: #5a1e12;
+
+  /* Lines */
+  --color-line: rgba(255, 200, 160, 0.08);
+  --color-line-strong: rgba(255, 200, 160, 0.16);
+
+  /* Text */
+  --color-text-0: #f6ede6;
+  --color-text-1: #b9a89c;
+  --color-text-2: #7a6a5f;
+
+  /* Sun scale - primary brand + data emphasis */
+  --color-sun-100: #fff1dc;
+  --color-sun-200: #ffd08a;
+  --color-sun-300: #f9a94b;
+  --color-sun-400: #ff8a3d;
+  --color-sun-500: #f26a1b;
+  --color-sun-600: #c94f0e;
+  --color-sun-glow: rgba(242, 106, 27, 0.35);
+
+  /* Earth-side accent - satellites, orbits, Earth */
+  --color-ice-300: #b7d3f2;
+  --color-ice-500: #8fb8e8;
+  --color-ice-glow: rgba(143, 184, 232, 0.3);
+
+  /* Risk state - semantic only, always paired with icon + label */
+  --color-risk-nominal: #5cd6b8;
+  --color-risk-watch: #f2c14b;
+  --color-risk-warning: #ff7a2e;
+  --color-risk-critical: #ff3b3b;
+
+  /* Shape */
+  --radius-panel: 18px;
+  --radius-chip: 999px;
+  --radius-sm: 10px;
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Instrument Serif', 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 420ms var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 180ms var(--ease-out-soft) both;
+  --animate-slide-in: slide-in 420ms var(--ease-out-soft) both;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg-0);
+    color: var(--color-text-0);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Warm smoke behind everything */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 500px at 78% -10%, rgba(242, 106, 27, 0.13), transparent 65%),
+      radial-gradient(700px 420px at 8% 108%, rgba(90, 30, 18, 0.35), transparent 70%),
+      radial-gradient(1200px 800px at 45% 40%, rgba(58, 20, 16, 0.18), transparent 75%);
+    z-index: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(242, 106, 27, 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 200, 160, 0.12);
+    border-radius: 999px;
+    border: 2px solid var(--color-bg-0);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 200, 160, 0.22);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* uPlot sits on our dark paper, not its default white */
+.uplot {
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+}
+.uplot .u-axis {
+  color: var(--color-text-2);
+}
+.uplot .u-legend {
+  font-size: 10px !important;
+  color: var(--color-text-2);
+}
+.uplot .u-legend .u-marker {
+  border-radius: 50%;
+}
+.uplot .u-wrap {
+  background: transparent;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 59, 59, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
