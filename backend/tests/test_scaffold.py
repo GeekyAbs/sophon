@@ -85,7 +85,26 @@ def test_docker_compose_runs_redis_and_postgres():
     assert "postgres:16-alpine" in text
 
 
-def test_ci_workflow_runs_offline_backend_checks():
+def test_ci_workflow_uses_just_recipes():
     text = (ROOT / ".github/workflows/backend.yml").read_text()
-    assert "ruff check" in text
-    assert "pytest" in text
+    assert "extractions/setup-just" in text
+    assert "just ci" in text
+    assert "justfile" in text
+
+
+def test_justfile_exposes_local_workflow_recipes():
+    text = (ROOT / "justfile").read_text()
+    for recipe in (
+        "setup:",
+        "lint:",
+        "test *args:",
+        "check:",
+        "ci:",
+        "compose-check:",
+        "compose-up:",
+        "compose-down:",
+        "ui-dev:",
+        "ui-build:",
+    ):
+        assert recipe in text
+    assert "OFFLINE_REPLAY=1" in text
