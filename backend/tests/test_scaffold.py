@@ -92,6 +92,15 @@ def test_ci_workflow_uses_just_recipes():
     assert "justfile" in text
 
 
+def test_ci_workflow_runs_on_prs_and_main_pushes_only():
+    text = (ROOT / ".github/workflows/backend.yml").read_text()
+    assert "pull_request:" in text
+    assert "branches: [main]" in text
+    assert "workflow_dispatch:" in text
+    assert "concurrency:" in text
+    assert "cancel-in-progress: true" in text
+
+
 def test_justfile_exposes_local_workflow_recipes():
     text = (ROOT / "justfile").read_text()
     for recipe in (
