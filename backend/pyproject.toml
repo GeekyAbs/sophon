@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sophon"
+version = "0.1.0"
+description = "Project Sophon - heliospheric risk intelligence backend"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "pydantic>=2.7",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "httpx>=0.27",
+  "redis>=5.0",
+  "psycopg[binary]>=3.1",
+  "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+risk = [
+  "pymsis>=0.13",
+  "sgp4>=2.27",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sophon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

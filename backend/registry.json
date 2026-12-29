@@ -1,0 +1,97 @@
+{
+  "models": [
+    {
+      "id": "surya-1.0",
+      "name": "Surya 1.0",
+      "stage": "solar",
+      "asset_types": ["satellite", "grid", "aviation"],
+      "version": "1.0",
+      "source": "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0",
+      "input_units": {
+        "sdo_channels": "normalized signum-log",
+        "timestamps": "UTC"
+      },
+      "output_units": {
+        "flare_probability": "probability",
+        "v_l1": "km/s",
+        "active_region_mask": "dimensionless"
+      },
+      "uncertainty": "Head-dependent; 2024-05-10 is out-of-sample for the 2011-2019 training era"
+    },
+    {
+      "id": "wsa-enlil",
+      "name": "WSA-ENLIL (DONKI enlilList estimate)",
+      "stage": "propagation",
+      "asset_types": ["satellite", "grid", "aviation"],
+      "version": "donki-enlilList",
+      "source": "https://ccmc.gsfc.nasa.gov/tools/DONKI/",
+      "input_units": {
+        "cme_speed": "km/s",
+        "cme_half_angle": "deg"
+      },
+      "output_units": {
+        "arrival_time": "UTC",
+        "kp": "index"
+      },
+      "uncertainty": "Published estimate consumed from DONKI; spread reflected via propagation confidence"
+    },
+    {
+      "id": "dbem",
+      "name": "DBEM (Drag-Based Ensemble Model)",
+      "stage": "propagation",
+      "asset_types": ["satellite", "grid", "aviation"],
+      "version": "external DBEM + drag-based analytic fallback",
+      "source": "https://github.com/mdumbovic/DBEM",
+      "input_units": {
+        "cme_speed": "km/s",
+        "cme_half_width": "deg",
+        "background_wind": "km/s",
+        "drag_parameter_gamma": "dimensionless"
+      },
+      "output_units": {
+        "arrival_time": "UTC",
+        "arrival_speed": "km/s",
+        "arrival_probability": "probability"
+      },
+      "uncertainty": "p10-median-p90 spread from ensemble; analytic fallback is not full MHD"
+    },
+    {
+      "id": "pymsis-nrlmsise00",
+      "name": "NRLMSISE-00 via pymsis",
+      "stage": "risk",
+      "asset_types": ["satellite"],
+      "version": "nrlmsise00",
+      "source": "https://github.com/SWxTREC/pymsis",
+      "input_units": {
+        "time": "UTC",
+        "alt_km": "km",
+        "kp": "index",
+        "f107": "sfu"
+      },
+      "output_units": {
+        "density_kg_m3": "kg/m^3"
+      },
+      "uncertainty": "factor 2"
+    },
+    {
+      "id": "python-sgp4",
+      "name": "python-sgp4 propagator + drag",
+      "stage": "risk",
+      "asset_types": ["satellite"],
+      "version": "2.27",
+      "source": "https://github.com/brandon-rhodes/python-sgp4",
+      "input_units": {
+        "tle_line1": "TLE",
+        "tle_line2": "TLE",
+        "alt_km": "km",
+        "inclination_deg": "deg"
+      },
+      "output_units": {
+        "velocity_m_s": "m/s",
+        "semi_major_axis_decay_m_per_day": "m/day",
+        "altitude_loss_km": "km"
+      },
+      "uncertainty": "TLE epoch and drag-model error; circular-orbit fallback is an approximation"
+    }
+  ]
+}
