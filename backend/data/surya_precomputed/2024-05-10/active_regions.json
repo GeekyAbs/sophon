@@ -1,0 +1,122 @@
+[
+  {
+    "diskXPct": 71.29,
+    "diskYPct": 39.27,
+    "id": "SURYA-AR-01",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 11512.8,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 28.6,
+    "diskYPct": 65.99,
+    "id": "SURYA-AR-02",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 1608.5,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 84.39,
+    "diskYPct": 68.73,
+    "id": "SURYA-AR-03",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 1346.4,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 12.97,
+    "diskYPct": 43.08,
+    "id": "SURYA-AR-04",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 1196.3,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 27.78,
+    "diskYPct": 61.99,
+    "id": "SURYA-AR-05",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 1180.5,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 18.12,
+    "diskYPct": 63.96,
+    "id": "SURYA-AR-06",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 1168.6,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 31.78,
+    "diskYPct": 62.3,
+    "id": "SURYA-AR-07",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 998.8,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 45.07,
+    "diskYPct": 70.01,
+    "id": "SURYA-AR-08",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 793.3,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 85.37,
+    "diskYPct": 56.29,
+    "id": "SURYA-AR-09",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 729.2,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 10.92,
+    "diskYPct": 44.9,
+    "id": "SURYA-AR-10",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 259.1,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 33.36,
+    "diskYPct": 64.0,
+    "id": "SURYA-AR-11",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 181.9,
+    "xProb": 0.954308
+  },
+  {
+    "diskXPct": 67.76,
+    "diskYPct": 36.12,
+    "id": "SURYA-AR-12",
+    "mProb": 0.954308,
+    "magClass": "unclassified",
+    "maskPath": null,
+    "sizeUhem": 134.0,
+    "xProb": 0.954308
+  }
+]

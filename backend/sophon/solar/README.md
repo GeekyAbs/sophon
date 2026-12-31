@@ -82,7 +82,7 @@ The script:
      `solar_wind_surya`.
 3. Downloads the required hourly SDO frames from the public S3 bucket
    `nasa-surya-bench` (`https://nasa-surya-bench.s3.amazonaws.com/YYYY/MM/YYYYMMDD_HHMM.nc`).
-   Roughly 30 frames / ~13 GB are needed; total disk use is about 20 GB.
+   29 frames / ~13 GB are needed; total disk use is about 20 GB.
 4. Runs the real base Surya 1.0 one-step forecast at `2024-05-10T00:00Z` and renders
    `preview_aia171.png`.
 5. Runs the real task heads and writes the bundle:
