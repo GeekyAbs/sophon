@@ -122,11 +122,20 @@ class _RequiredBundleFiles(SophonModel):
     solar_wind_l1: dict[str, Any]
 
 
-class _BundleResult(SophonModel):
+class BundleArtifacts(SophonModel):
     manifest: BundleManifest
     flare_forecast: FlareForecastArtifact
     active_regions: RegionsArtifact
     solar_wind_l1: SolarWindL1Artifact
+
+
+class BundleValidationError(ValueError):
+    """Raised when one bundle artifact file fails validation."""
+
+    def __init__(self, filename: str, cause: Exception) -> None:
+        super().__init__(f"{filename}: {cause}")
+        self.filename = filename
+        self.cause = cause
 
 
 def default_bundle_dir(event_id: str) -> Path:
@@ -378,8 +387,8 @@ def run_precompute(
     return manifest
 
 
-def validate_bundle(bundle_dir: Path) -> BundleManifest:
-    """Validate all bundle files against the artifact schemas and invariants."""
+def load_bundle(bundle_dir: Path) -> BundleArtifacts:
+    """Parse and validate all bundle artifacts, preserving the offending filename."""
 
     root = Path(bundle_dir)
     presence_payload: dict[str, Any] = {}
@@ -393,18 +402,31 @@ def validate_bundle(bundle_dir: Path) -> BundleManifest:
         presence_payload["solar_wind_l1"] = {}
     _RequiredBundleFiles.model_validate(presence_payload)
 
-    manifest = BundleManifest.model_validate_json((root / MANIFEST_FILE).read_text())
-    _BundleResult(
-        manifest=manifest,
-        flare_forecast=FlareForecastArtifact.model_validate_json(
-            (root / FLARE_FILE).read_text()
-        ),
-        active_regions=_REGIONS_ADAPTER.validate_json((root / REGIONS_FILE).read_text()),
-        solar_wind_l1=SolarWindL1Artifact.model_validate_json(
-            (root / SOLAR_WIND_FILE).read_text()
+    def _parse(filename: str, parser: Any) -> Any:
+        try:
+            return parser((root / filename).read_text())
+        except (ValidationError, ValueError) as exc:
+            raise BundleValidationError(filename, exc) from exc
+
+    return BundleArtifacts(
+        manifest=_parse(MANIFEST_FILE, BundleManifest.model_validate_json),
+        flare_forecast=_parse(FLARE_FILE, FlareForecastArtifact.model_validate_json),
+        active_regions=_parse(REGIONS_FILE, _REGIONS_ADAPTER.validate_json),
+        solar_wind_l1=_parse(
+            SOLAR_WIND_FILE, SolarWindL1Artifact.model_validate_json
         ),
     )
-    return manifest
+
+
+def validate_bundle(bundle_dir: Path) -> BundleManifest:
+    """Validate all bundle files against the artifact schemas and invariants."""
+
+    try:
+        return load_bundle(bundle_dir).manifest
+    except BundleValidationError as exc:
+        if isinstance(exc.cause, ValidationError):
+            raise exc.cause from exc
+        raise ValueError(str(exc)) from exc
 
 
 def main(argv: list[str] | None = None) -> int:
