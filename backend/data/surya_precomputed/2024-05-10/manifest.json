@@ -1,0 +1,97 @@
+{
+  "caveats": [
+    "2024-05-10 lies outside Surya's 2011-2019 training era; all outputs are out-of-sample and are not operational forecasts.",
+    "Flare head solar_flares_surya is a binary M1.0+ next-24h classifier with a single logit; xClassProb is a conservative upper bound set equal to mClassProb because the public head has no X-class output.",
+    "Active-region segmentation produces a binary mask only; magClass is 'unclassified', sizeUhem is a pixel-fraction proxy (not calibrated to NOAA SWPC), and per-region mProb/xProb copy the disk-wide flare-head proxy at 2024-05-10T00:00Z because the head provides no per-region probabilities or magnetic classes.",
+    "Solar-wind head solar_wind_surya outputs a single normalized v_L1 scalar at 4-day lead; it was run at daily 2024-05-06..10T00:00Z inputs, unnormalized with training-split constants min=240 km/s and ptp=560 km/s (not the validation-split constants in the upstream infer config), linearly interpolated to 96 hourly points (2024-05-10T00:00Z..2024-05-13T23:00Z), and p10/p90 are heuristic +/-15% bounds, not calibrated uncertainty.",
+    "Pinned revisions: base nasa-ibm-ai4science/Surya-1.0@5cc4b5386d5f78fda3896b1389589d4e173bf212; flare nasa-ibm-ai4science/solar_flares_surya@ec7c42ab22fbf126c4bfffadb420f6e45a669832; AR nasa-ibm-ai4science/ar_segmentation_surya@73a6de53c4bea812f7bc2ac29b9351ae2f2fe5fe; wind nasa-ibm-ai4science/solar_wind_surya@6ac4aa79a96f8785a1ab300842d13727e52b58a5; Surya code 78b827e4c9e01343210d4c896d6e915c0e03003e.",
+    "preview_aia171.png is rendered from the base Surya 1.0 one-hour-ahead forecast valid 2024-05-10T01:00Z and initialized from inputs 2024-05-09T23:00Z and 2024-05-10T00:00Z.",
+    "Heads initialize with upstream config dtypes; on GPUs without native bfloat16 (e.g. Colab T4), float16 autocast is used and the AR head is cast from bfloat16 to float16 for inference."
+  ],
+  "eventId": "2024-05-10",
+  "generatedAt": "2026-12-31T15:14:03Z",
+  "generationMode": "precomputed",
+  "headStatus": [
+    {
+      "detail": "Base Surya 1.0 13-channel one-hour-ahead forecast initialized from t-1h and 2024-05-10T00:00Z inputs (valid 2024-05-10T01:00Z); preview_aia171.png rendered from predicted AIA 171.",
+      "name": "base_forecast",
+      "status": "official_head"
+    },
+    {
+      "detail": "Official flare head (revision ec7c42ab22fbf126c4bfffadb420f6e45a669832) evaluated at 24 hourly reference times 2024-05-10T00:00Z..23:00Z; sigmoid of single M1.0+ logit mapped to mClassProb.",
+      "name": "solar_flares_surya",
+      "status": "official_head"
+    },
+    {
+      "detail": "xClassProb is set equal to mClassProb as a conservative upper bound; the public flare head has no X-class output.",
+      "name": "flare_x_class_proxy",
+      "status": "fallback_proxy"
+    },
+    {
+      "detail": "Official AR segmentation head (revision 73a6de53c4bea812f7bc2ac29b9351ae2f2fe5fe) evaluated at 2024-05-10T00:00Z; binary mask threshold 0.5.",
+      "name": "ar_segmentation_surya",
+      "status": "official_head"
+    },
+    {
+      "detail": "Region size/centroid derived from connected components of the binary mask; magClass='unclassified'; per-region mProb/xProb copy the disk-wide flare proxy at 2024-05-10T00:00Z.",
+      "name": "ar_region_attributes",
+      "status": "fallback_proxy"
+    },
+    {
+      "detail": "Official solar-wind head (revision 6ac4aa79a96f8785a1ab300842d13727e52b58a5) evaluated at daily 2024-05-06..10T00:00Z inputs (4-day lead) and unnormalized with training-split min=240, ptp=560.",
+      "name": "solar_wind_surya",
+      "status": "official_head"
+    },
+    {
+      "detail": "96 hourly points linearly interpolated between the five 4-day-lead daily outputs; p10/p90 are heuristic +/-15% bounds, not calibrated model intervals.",
+      "name": "solar_wind_hourly_band",
+      "status": "fallback_proxy"
+    }
+  ],
+  "hfRepoId": "nasa-ibm-ai4science/Surya-1.0",
+  "hfRevision": "5cc4b5386d5f78fda3896b1389589d4e173bf212",
+  "inputTimestamps": [
+    "2024-05-06T00:00:00Z",
+    "2024-05-07T00:00:00Z",
+    "2024-05-08T00:00:00Z",
+    "2024-05-09T00:00:00Z",
+    "2024-05-09T23:00:00Z",
+    "2024-05-10T00:00:00Z",
+    "2024-05-10T01:00:00Z",
+    "2024-05-10T02:00:00Z",
+    "2024-05-10T03:00:00Z",
+    "2024-05-10T04:00:00Z",
+    "2024-05-10T05:00:00Z",
+    "2024-05-10T06:00:00Z",
+    "2024-05-10T07:00:00Z",
+    "2024-05-10T08:00:00Z",
+    "2024-05-10T09:00:00Z",
+    "2024-05-10T10:00:00Z",
+    "2024-05-10T11:00:00Z",
+    "2024-05-10T12:00:00Z",
+    "2024-05-10T13:00:00Z",
+    "2024-05-10T14:00:00Z",
+    "2024-05-10T15:00:00Z",
+    "2024-05-10T16:00:00Z",
+    "2024-05-10T17:00:00Z",
+    "2024-05-10T18:00:00Z",
+    "2024-05-10T19:00:00Z",
+    "2024-05-10T20:00:00Z",
+    "2024-05-10T21:00:00Z",
+    "2024-05-10T22:00:00Z",
+    "2024-05-10T23:00:00Z"
+  ],
+  "model": "Surya 1.0",
+  "modelVersion": "surya.366m.v1.0",
+  "outOfSample": true,
+  "previewFile": "preview_aia171.png",
+  "sourceUrls": [
+    "https://huggingface.co/nasa-ibm-ai4science/Surya-1.0",
+    "https://huggingface.co/nasa-ibm-ai4science/solar_flares_surya",
+    "https://huggingface.co/nasa-ibm-ai4science/ar_segmentation_surya",
+    "https://huggingface.co/nasa-ibm-ai4science/solar_wind_surya",
+    "https://github.com/NASA-IMPACT/Surya",
+    "https://huggingface.co/datasets/nasa-ibm-ai4science/core-sdo",
+    "https://nasa-surya-bench.s3.amazonaws.com/"
+  ]
+}

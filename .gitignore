@@ -35,3 +35,13 @@ npm-debug.log*
 
 # misc
 *.local
+
+# Surya precompute scratch/large artifacts (never commit weights or raw data)
+prediction.nc
+*.nc
+*.pt
+*.pth
+surya_precomputed_*.zip
+notebooks/outputs/
+# Local Colab notebook only; the committed GPU pipeline is scripts/surya_precompute_gpu.py
+notebooks/sophon_surya_precompute.ipynb
