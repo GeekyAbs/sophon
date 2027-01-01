@@ -133,9 +133,31 @@ PY
 4. Confirm the committed folder has only the five compact bundle files and no
    `.nc`, `.pt`, `.pth`, or `prediction.nc` artifacts. Run `just ci` and commit.
 
+## 3. Loading the bundle into Stage 1
+
+`sophon.solar.loader` reads the committed bundle through the `SolarProvider`
+seam. The default `PrecomputedSolarProvider` validates the artifacts, aligns the
+UTC series, propagates provenance/caveats, and emits the Stage 1 output plus
+`EvidenceRecord` entries:
+
+```python
+from datetime import UTC, datetime
+
+from sophon.solar.loader import run_solar_stage
+
+output, evidence = run_solar_stage(
+    "2024-05-10",
+    datetime(2024, 5, 10, 0, 0, tzinfo=UTC),
+    run_id="run-2024-05-10",
+)
+```
+
+A future live inference provider implements the same `SolarProvider` protocol
+and can be passed through `provider=` without changing the orchestrator. The
+request path must not run the GPU precompute script or any Surya inference.
+
 ## Scope and follow-up
 
-This runbook covers precompute generation and the compact event bundle (#5, #6).
-Loading the bundle into the Stage 1 request path and emitting evidence records is
-follow-up issue #7; the request path must not run this GPU script or any Surya
-inference.
+This runbook covers precompute generation and the compact event bundle (#5, #6),
+plus loading the bundle into the Stage 1 request path and emitting evidence
+records (#7).
