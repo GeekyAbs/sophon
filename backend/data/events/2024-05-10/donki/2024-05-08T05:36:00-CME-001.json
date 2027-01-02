@@ -1,0 +1,86 @@
+{
+  "activityID": "2024-05-08T05:36:00-CME-001",
+  "catalog": "M2M_CATALOG",
+  "startTime": "2024-05-08T05:36Z",
+  "sourceLocation": "S22W10",
+  "activeRegionNum": 13664,
+  "note": "Benchmark 2024-05-10 G5 event CME record. Local offline fixture shaped after the DONKI /CME endpoint response.",
+  "instruments": [
+    {
+      "displayName": "SOHO: LASCO/C2"
+    },
+    {
+      "displayName": "SOHO: LASCO/C3"
+    }
+  ],
+  "linkedEvents": [
+    {
+      "activityID": "2024-05-08T04:20:00-FLR-001"
+    },
+    {
+      "activityID": "2024-05-05T06:00:00-HSS-001"
+    }
+  ],
+  "cmeAnalyses": [
+    {
+      "id": "analysis-1",
+      "isMostAccurate": false,
+      "time21_5": "2024-05-08T09:12Z",
+      "latitude": -5.0,
+      "longitude": 12.0,
+      "halfAngle": 38.0,
+      "speed": 812.0,
+      "type": "C",
+      "levelOfData": 0,
+      "enlilList": []
+    },
+    {
+      "id": "analysis-2",
+      "isMostAccurate": true,
+      "time21_5": "2024-05-08T09:30Z",
+      "latitude": -7.0,
+      "longitude": 9.0,
+      "halfAngle": 43.0,
+      "speed": 870.0,
+      "type": "C",
+      "levelOfData": 1,
+      "enlilList": [
+        {
+          "enlilID": "2024-05-08T05:36:00-CME-001-enlil-1",
+          "modelCompletionTime": "2024-05-08T12:00Z",
+          "au": 1.0,
+          "estimatedShockArrivalTime": "2024-05-10T12:14Z",
+          "estimatedDuration": 24.0,
+          "kp_90": 6,
+          "kp_135": 7,
+          "kp_180": 8,
+          "isEarthGB": true,
+          "link": "https://kauai.ccmc.gsfc.nasa.gov/DONKI/view/ENLIL/1234567",
+          "impactList": [
+            {
+              "isEarthGB": true,
+              "arrivalTime": "2024-05-10T12:14Z",
+              "isMostAccurate": true,
+              "location": "Earth",
+              "link": "https://kauai.ccmc.gsfc.nasa.gov/DONKI/view/ENLIL/1234567"
+            },
+            {
+              "isEarthGB": false,
+              "arrivalTime": "2024-05-10T07:28Z",
+              "isMostAccurate": true,
+              "location": "STEREO A",
+              "link": "https://kauai.ccmc.gsfc.nasa.gov/DONKI/view/ENLIL/1234567"
+            },
+            {
+              "isEarthGB": false,
+              "arrivalTime": "2024-05-11T03:40Z",
+              "isMostAccurate": true,
+              "location": "Mars",
+              "link": "https://kauai.ccmc.gsfc.nasa.gov/DONKI/view/ENLIL/1234567"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
